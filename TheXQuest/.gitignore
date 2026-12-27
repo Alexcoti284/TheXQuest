@@ -1,0 +1,16 @@
+# Godot
+.godot/
+/android/
+
+# Ejecutables exportados
+/build/
+*.exe
+*.pck
+!web/jugar/index.pck
+*.console.exe
+
+# Temporales del editor y del sistema
+*.tmp
+.DS_Store
+._*
+Thumbs.db

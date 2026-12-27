@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <script>
+    // Si la web se publica en una ruta (dominio/thexquest), hace falta la barra final
+    // para que funcionen los enlaces relativos.
+    if (!/(\/|\.html)$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The X Quest: juega a la demo</title>
+  <meta name="description" content="RPG 2D con combates por turnos hecho con Godot como proyecto de DAM. Se puede jugar en el navegador.">
+  <meta property="og:title" content="The X Quest">
+  <meta property="og:description" content="RPG 2D con combates por turnos hecho con Godot. Se juega en el navegador.">
+  <meta property="og:image" content="img/portada.jpg">
+  <link rel="icon" href="img/icono.ico">
+  <link rel="preload" href="fuentes/vp-pixel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/web.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#jugar" data-i18n="saltar">Ir al juego</a>
+
+  <header class="barra">
+    <a class="logo" href="#jugar"><img src="img/logo.png" width="437" height="100" alt="The X Quest"></a>
+    <nav>
+      <a href="#juego" data-i18n="navJuego">El juego</a>
+      <a href="#personajes" data-i18n="navPersonajes">Personajes</a>
+      <a href="#preguntas" data-i18n="navPreguntas">Preguntas</a>
+    </nav>
+    <select id="idioma" aria-label="Idioma / Language">
+      <option value="es">Español</option>
+      <option value="cat">Català</option>
+      <option value="en">English</option>
+      <option value="pl">Polski</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="consola" id="jugar">
+      <h1 data-i18n="titulo">Un RPG de pixel art que puedes jugar aquí mismo</h1>
+
+      <div class="pantalla" id="pantalla">
+        <img src="img/portada.webp" width="937" height="527" alt="The X Quest" id="portada">
+      </div>
+
+      <div class="cajas">
+        <div class="caja menu">
+          <button type="button" id="btn-jugar" data-i18n="jugar">Jugar</button>
+          <button type="button" id="btn-completa" data-i18n="completa" disabled>Pantalla completa</button>
+          <a href="https://github.com/Alexcoti284/TheXQuest/releases/latest" data-i18n="windows">Descargar para Windows</a>
+        </div>
+        <div class="caja">
+          <p id="nota" data-i18n="nota">La primera carga descarga unos 18 MB. La partida se guarda en tu navegador.</p>
+          <p id="nota-movil" data-i18n="notaMovil">Necesitas un teclado: en el móvil no hay controles táctiles.</p>
+          <dl class="controles">
+            <div><dt data-i18n="tMover">WASD o flechas</dt><dd data-i18n="cMover">moverse</dd></div>
+            <div><dt data-i18n="tElegir">Enter o Espacio</dt><dd data-i18n="cElegir">elegir</dd></div>
+            <div><dt>E</dt><dd data-i18n="cPato">curarse con el pato</dd></div>
+            <div><dt>Esc</dt><dd data-i18n="cPausa">pausa</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="juego" id="juego">
+      <div class="texto">
+        <h2 data-i18n="juegoTitulo">Cruza el bosque y llega al templo</h2>
+        <p data-i18n="juego1">La demo tiene siete mapas conectados, con caminos a dos alturas. Mientras andas pueden aparecer enemigos, y ahí empieza un combate por turnos: atacas, usas una poción o huyes.</p>
+        <p data-i18n="juego2">Al ganar subes de nivel. Lo vas a necesitar, porque en la puerta del templo espera un guardián del que no se puede escapar. Si encuentras un pato dorado, acércate: te cura y guarda la partida.</p>
+      </div>
+      <video src="img/partida.mp4" poster="img/partida.webp" width="1280" height="720" controls muted loop playsinline preload="none" data-i18n-aria="videoAlt" aria-label="Vídeo de una partida: el bosque, un combate y el templo"></video>
+    </section>
+
+    <section class="personajes" id="personajes">
+      <h2 data-i18n="personajesTitulo">Personajes</h2>
+      <div class="grupo">
+        <h3 data-i18n="enDemo">En la demo</h3>
+        <ul class="fila sprites">
+          <li><img src="img/protagonista.png" width="22" height="32" alt="" loading="lazy"><h4 data-i18n="p1">El protagonista</h4><p data-i18n="p1d">Heredó los poderes del Sol y de la Luna. Pelea con espada.</p></li>
+          <li><img src="img/manto.png" width="25" height="33" alt="" loading="lazy"><h4>Manto</h4><p data-i18n="p2d">Era humano hasta que perdió una pelea contra una bruja. Ahora ronda por el bosque.</p></li>
+          <li><img class="guardian" src="img/manto.png" width="25" height="33" alt="" loading="lazy"><h4 data-i18n="p3">Guardián del Templo</h4><p data-i18n="p3d">El jefe final. Conviene llegar al nivel 4.</p></li>
+          <li><img class="pato" src="img/pato.png" width="160" height="160" alt="" loading="lazy"><h4 data-i18n="p4">El pato mágico</h4><p data-i18n="p4d">Cura y guarda la partida. Nadie sabe por qué.</p></li>
+        </ul>
+      </div>
+      <div class="grupo">
+        <h3 data-i18n="ideados">Pensados para el juego completo</h3>
+        <ul class="fila dibujos">
+          <li><img src="img/subaru.webp" width="430" height="581" alt="" loading="lazy"><div><h4>Subaru</h4><p data-i18n="p5d">Una niña que sabe usar magia.</p></div></li>
+          <li><img src="img/higan.webp" width="468" height="533" alt="" loading="lazy"><div><h4>Higan</h4><p data-i18n="p6d">Lucha con su fuerza y con la ayuda de su amiga, un águila.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="preguntas" id="preguntas">
+      <h2 data-i18n="preguntasTitulo">Preguntas</h2>
+      <div class="lista">
+        <details open><summary data-i18n="q1">¿Qué es este proyecto?</summary><p data-i18n="a1">Un trabajo de clase del ciclo de DAM, hecho en equipo a finales de 2024: el juego por un lado y esta web para presentarlo por otro. En diciembre de 2026 se revisaron los dos.</p></details>
+        <details><summary data-i18n="q2">¿Es gratis?</summary><p data-i18n="a2">Sí. Es un proyecto de estudiantes, sin ánimo de lucro. No hay versión de pago.</p></details>
+        <details><summary data-i18n="q3">¿Con qué está hecho?</summary><p data-i18n="a3">El juego, con Godot 4.3 y GDScript. La web, con HTML, CSS y JavaScript, sin librerías.</p></details>
+        <details><summary data-i18n="q4">¿Qué cambia en la versión de Windows?</summary><p data-i18n="a4">Incluye la intro en vídeo, que en el navegador se ha quitado porque pesa demasiado. El resto es igual.</p></details>
+        <details><summary data-i18n="q5">¿De quién son los gráficos?</summary><p data-i18n="a5">Los gráficos del juego y la intro son de Far East of Eden: Tengai Makyou Zero, y pertenecen a sus propietarios. Aquí se usan solo con fines educativos.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="musica">
+      <h2 data-i18n="musica">Música del juego</h2>
+      <button type="button" data-pista="audio/bosque.mp3" aria-pressed="false" data-i18n="pista1">Bosque</button>
+      <button type="button" data-pista="audio/combate.mp3" aria-pressed="false" data-i18n="pista2">Combate</button>
+    </div>
+    <div>
+      <h2 data-i18n="equipo">Equipo</h2>
+      <ul>
+        <li><a href="https://alexcorrea.is-a.dev">Álex Correa</a></li>
+        <li>Manel Pando</li>
+        <li>Marcel Lejk</li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="codigo">Código</h2>
+      <ul>
+        <li><a href="https://github.com/Alexcoti284/TheXQuest" data-i18n="codigo1">Juego y web</a></li>
+        <li><a href="https://github.com/marcelosans/Projecte-Joc" data-i18n="codigo2">Juego original (2024)</a></li>
+        <li><a href="https://github.com/marcelosans/Projecte-Web" data-i18n="codigo3">Web original (2024)</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

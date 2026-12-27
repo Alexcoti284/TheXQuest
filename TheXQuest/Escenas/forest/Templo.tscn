@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://b8s65lx7wsf2m"]
+
+[ext_resource type="TileSet" uid="uid://cid1s04so2yhj" path="res://Assets/tileMaps/Templo.tres" id="1_ubusa"]
+[ext_resource type="PackedScene" uid="uid://bh0fvmle13y04" path="res://Escenas/Player.tscn" id="2_jmi31"]
+
+[ext_resource type="Script" path="res://Scripts/Mapas/mapa.gd" id="3_mapa"]
+[ext_resource type="Script" path="res://Scripts/Teleports/teleportTemplo.gd" id="4_tele"]
+[ext_resource type="PackedScene" uid="uid://ba1mwaae2rug0" path="res://Escenas/Menu/MenuPausa.tscn" id="5_pausa"]
+[ext_resource type="PackedScene" uid="uid://csgbje8n0q7jy" path="res://Escenas/AnimacionTransicion.tscn" id="6_trans"]
+[ext_resource type="PackedScene" uid="uid://cok5sx7en54fw" path="res://Escenas/PatoMagico.tscn" id="7_pato"]
+
+[sub_resource type="RectangleShape2D" id="ancho"]
+size = Vector2(100, 8)
+
+[sub_resource type="RectangleShape2D" id="puerta"]
+size = Vector2(40, 8)
+
+[node name="Templo" type="Node2D"]
+script = ExtResource("3_mapa")
+
+[node name="Templo" type="TileMap" parent="."]
+format = 2
+
+[node name="TemploLayer1" type="TileMapLayer" parent="Templo"]
+y_sort_enabled = true
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0)
+tile_set = ExtResource("1_ubusa")
+
+[node name="TemploLayer2" type="TileMapLayer" parent="Templo"]
+z_index = 1
+y_sort_enabled = true
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0)
+tile_set = ExtResource("1_ubusa")
+
+[node name="Player" parent="." instance=ExtResource("2_jmi31")]
+position = Vector2(392, 735)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(4, 4)
+limit_left = 0
+limit_top = 0
+limit_right = 768
+limit_bottom = 768
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
+editor_draw_limits = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Player"]
+layer = 6
+scale = Vector2(3.2, 3.2)
+transform = Transform2D(3.2, 0, 0, 3.2, 0, 0)
+
+[node name="MenuPausa" parent="Player/CanvasLayer" instance=ExtResource("5_pausa")]
+process_mode = 2
+visible = false
+
+[node name="PatoMagico" parent="." instance=ExtResource("7_pato")]
+position = Vector2(445, 525)
+
+[node name="border" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="border"]
+build_mode = 1
+polygon = PackedVector2Array(0, 0, 768, 0, 768, 768, 0, 768)
+
+[node name="teleports" type="Node2D" parent="."]
+script = ExtResource("4_tele")
+
+[node name="salida" type="Area2D" parent="teleports"]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="teleports/salida"]
+position = Vector2(392, 764)
+shape = SubResource("ancho")
+
+[node name="puerta" type="Area2D" parent="teleports"]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="teleports/puerta"]
+position = Vector2(392, 236)
+shape = SubResource("puerta")
+
+[node name="TransicionAnimacion" parent="." instance=ExtResource("6_trans")]
+z_index = 10
+visible = false
+
+[connection signal="body_entered" from="teleports/salida" to="teleports" method="_on_salida_body_entered"]
+[connection signal="body_entered" from="teleports/puerta" to="teleports" method="_on_puerta_body_entered"]
