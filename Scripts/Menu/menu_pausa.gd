@@ -17,6 +17,7 @@ func abrir():
 func _unhandled_input(event):
 	if is_visible_in_tree() and event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
+		AudioPlayer.sonido_menu("volver")
 		get_tree().current_scene.pauseMenu()
 
 
@@ -46,4 +47,4 @@ func _on_back_to_menu_button_pressed():
 
 
 func _on_quit_button_pressed():
-	get_tree().quit()
+	AudioPlayer.salir()

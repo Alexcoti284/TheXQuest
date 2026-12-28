@@ -21,12 +21,11 @@ func go_back():
 
 # Called from outside initializes the options menu
 func on_open():
-	sfx_volume_slider.hslider.grab_focus()
-	
 	sfx_bus_index = AudioServer.get_bus_index(OpcionesConstantes.sfx_bus_name)
 	music_bus_index = AudioServer.get_bus_index(OpcionesConstantes.music_bus_name)
 	
 	load_options()
+	sfx_volume_slider.hslider.grab_focus()
 
 func _on_sfx_volume_slider_value_changed(value):
 	set_volume(sfx_bus_index, value)
@@ -53,9 +52,9 @@ func save_options():
 func load_options():
 	var err = config.load(OpcionesConstantes.config_file_name)
 	
-	var sfx_volume = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.sfx_volume_key_name, 1)
+	var sfx_volume = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.sfx_volume_key_name, OpcionesConstantes.sfx_volume_default)
 	var music_volume = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.music_volume_key_name, OpcionesConstantes.music_volume_default)
-	var fullscreen = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.fullscreen_key_name, false)
+	var fullscreen = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.fullscreen_key_name, Pantalla.completa_por_defecto())
 	var vsync = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.vsync_key, true)
 	var msaa_2d = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.msaa_2d_key, 0)
 
@@ -71,18 +70,7 @@ func load_options():
 	anti_aliasing_2d_option_button.emit_signal("item_selected", msaa_2d)
 
 func _on_fullscreen_check_button_toggled(button_pressed):
-	# Sincronizar el estado del botón con el modo de la ventana
-	if button_pressed:
-		# Cambiar a fullscreen si el botón está desactivado
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		print("Switched to Fullscreen")
-	else:
-		# Cambiar a ventana si el botón está activado
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		print("Switched to Windowed")
-		
-	
-
+	Pantalla.aplicar(button_pressed)
 
 
 func _on_v_sync_check_button_toggled(button_pressed):
@@ -115,4 +103,5 @@ func set_msaa(mode, index):
 func _input(event):
 	if event.is_action_pressed("ui_cancel") && visible:
 		accept_event()
+		AudioPlayer.sonido_menu("volver")
 		go_back()

@@ -4,7 +4,7 @@ var nombre: String = "Manto"
 var vida_max: int = 60
 var vida: int = 60
 var ataque: int = 10
-var experiencia: int = 25
+var experiencia: int = 40
 var curas: int = 1  # Veces que puede curarse en un combate
 
 

@@ -30,6 +30,7 @@ func _ready():
 func _unhandled_input(event):
 	if event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
+		AudioPlayer.sonido_menu("aceptar")
 		pauseMenu()
 	elif event.is_action_pressed("save"):
 		guardar()

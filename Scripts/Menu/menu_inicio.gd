@@ -8,7 +8,7 @@ extends Control
 
 
 func _ready():
-	AudioPlayer.stop()
+	AudioPlayer.musica_bosque()
 	$Content/Salir.visible = not OS.has_feature("web")
 	for n in range(1, Partidas.RANURAS + 1):
 		var ranura = ranuras.get_node("Ranura%d" % n)
@@ -50,4 +50,4 @@ func close_options():
 
 
 func quit():
-	get_tree().quit()
+	AudioPlayer.salir()

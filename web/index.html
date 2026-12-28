@@ -39,19 +39,24 @@
 
   <main>
     <section class="consola" id="jugar">
-      <h1 data-i18n="titulo">Un RPG de pixel art que puedes jugar aquí mismo</h1>
+      <h1><span data-i18n="titulo">Un RPG de pixel art</span> <span class="debajo" data-i18n="titulo2">que puedes jugar aquí mismo</span></h1>
+
+      <div class="lado menu-juego">
+        <img src="img/protagonista.png" width="22" height="32" alt="">
+        <div class="caja menu">
+          <button type="button" id="btn-jugar" data-i18n="jugar">Jugar</button>
+          <button type="button" id="btn-completa" data-i18n="completa" disabled>Pantalla completa</button>
+          <a href="https://github.com/Alexcoti284/TheXQuest/releases/latest" data-i18n="windows">Descargar para Windows</a>
+        </div>
+      </div>
 
       <div class="pantalla" id="pantalla">
         <img src="img/portada.webp" width="937" height="527" alt="The X Quest" id="portada">
         <span class="pulsa" aria-hidden="true" data-i18n="pulsa">Haz clic para empezar</span>
       </div>
 
-      <div class="cajas">
-        <div class="caja menu">
-          <button type="button" id="btn-jugar" data-i18n="jugar">Jugar</button>
-          <button type="button" id="btn-completa" data-i18n="completa" disabled>Pantalla completa</button>
-          <a href="https://github.com/Alexcoti284/TheXQuest/releases/latest" data-i18n="windows">Descargar para Windows</a>
-        </div>
+      <div class="lado ayuda">
+        <img src="img/manto.png" width="25" height="33" alt="">
         <div class="caja">
           <p id="nota" data-i18n="nota">La primera carga descarga unos 18 MB. La partida se guarda en tu navegador.</p>
           <p id="nota-movil" data-i18n="notaMovil">Necesitas un teclado: en el móvil no hay controles táctiles.</p>
@@ -95,7 +100,10 @@
     </section>
 
     <section class="preguntas" id="preguntas">
-      <h2 data-i18n="preguntasTitulo">Preguntas</h2>
+      <div>
+        <h2 data-i18n="preguntasTitulo">Preguntas</h2>
+        <div class="duda" aria-hidden="true"><span>?</span><img src="img/pato.png" width="160" height="160" alt="" loading="lazy"></div>
+      </div>
       <div class="lista">
         <details open><summary data-i18n="q1">¿Qué es este proyecto?</summary><p data-i18n="a1">Un trabajo de clase del ciclo de DAM, hecho en equipo a finales de 2024: el juego por un lado y esta web para presentarlo por otro. En diciembre de 2026 se revisaron los dos.</p></details>
         <details><summary data-i18n="q2">¿Es gratis?</summary><p data-i18n="a2">Sí. Es un proyecto de estudiantes, sin ánimo de lucro. No hay versión de pago.</p></details>
@@ -121,19 +129,17 @@
   </aside>
 
   <footer>
-    <div>
+    <div class="ventana">
       <h2 data-i18n="equipo">Equipo</h2>
       <ul>
-        <li><a href="https://alexcorrea.is-a.dev">Álex Correa</a></li>
-        <li><a href="https://github.com/Yurdat">Manel Pando</a></li>
-        <li><a href="https://github.com/marcelosans">Marcel Lejk</a></li>
+        <li><a href="https://alexcorrea.is-a.dev">Álex Correa <small>alexcorrea.is-a.dev</small></a></li>
+        <li><a href="https://github.com/Yurdat">Manel Pando <small>github.com/<wbr>Yurdat</small></a></li>
+        <li><a href="https://github.com/marcelosans">Marcel Lejk <small>github.com/<wbr>marcelosans</small></a></li>
       </ul>
     </div>
-    <div>
+    <div class="ventana">
       <h2 data-i18n="codigo">Código</h2>
-      <ul>
-        <li><a href="https://github.com/Alexcoti284/TheXQuest" data-i18n="codigo1">Juego y web</a></li>
-      </ul>
+      <a href="https://github.com/Alexcoti284/TheXQuest"><span data-i18n="codigo1">Juego y web</span> <small>github.com/<wbr>Alexcoti284/<wbr>TheXQuest</small></a>
     </div>
   </footer>
 </body>

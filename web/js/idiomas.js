@@ -2,7 +2,7 @@
 const IDIOMAS = {
   cat: {
     saltar: "Vés al joc", navJuego: "El joc", navPersonajes: "Personatges", navPreguntas: "Preguntes",
-    titulo: "Un RPG de pixel art que pots jugar aquí mateix",
+    titulo: "Un RPG de pixel art", titulo2: "que pots jugar aquí mateix",
     jugar: "Jugar", completa: "Pantalla completa", windows: "Descarregar per a Windows",
     nota: "La primera càrrega descarrega uns 18 MB. La partida es desa al teu navegador.",
     notaMovil: "Necessites un teclat: al mòbil no hi ha controls tàctils.",
@@ -28,7 +28,7 @@ const IDIOMAS = {
   },
   en: {
     saltar: "Skip to the game", navJuego: "The game", navPersonajes: "Characters", navPreguntas: "Questions",
-    titulo: "A pixel art RPG you can play right here",
+    titulo: "A pixel art RPG", titulo2: "you can play right here",
     jugar: "Play", completa: "Full screen", windows: "Download for Windows",
     nota: "The first load downloads about 18 MB. Your progress is saved in your browser. The game is in Spanish.",
     notaMovil: "You need a keyboard: there are no touch controls on mobile.",
@@ -54,7 +54,7 @@ const IDIOMAS = {
   },
   pl: {
     saltar: "Przejdź do gry", navJuego: "Gra", navPersonajes: "Postacie", navPreguntas: "Pytania",
-    titulo: "RPG w stylu pixel art, w które zagrasz tutaj",
+    titulo: "RPG w stylu pixel art,", titulo2: "w które zagrasz tutaj",
     jugar: "Graj", completa: "Pełny ekran", windows: "Pobierz na Windows",
     nota: "Pierwsze uruchomienie pobiera około 18 MB. Postęp zapisuje się w przeglądarce. Gra jest po hiszpańsku.",
     notaMovil: "Potrzebna jest klawiatura: na telefonie nie ma sterowania dotykowego.",

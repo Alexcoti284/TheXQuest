@@ -64,6 +64,7 @@ horizontal_alignment = 2
 
 [node name="music_end" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_qy5q4")
+volume_db = -10.0
 bus = &"Musica"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

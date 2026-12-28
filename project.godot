@@ -33,8 +33,8 @@ Partidas="*res://Scripts/partidas.gd"
 
 window/size/viewport_width=1600
 window/size/viewport_height=900
-window/size/mode=2
-window/size/borderless=true
+window/size/mode=4
+window/size/initial_position_type=3
 window/stretch/mode="viewport"
 
 [global_group]

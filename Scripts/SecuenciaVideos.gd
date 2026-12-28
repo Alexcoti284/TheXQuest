@@ -17,6 +17,7 @@ func _ready():
 	if OS.has_feature("web"):
 		_go_to_menu.call_deferred()
 		return
+	AudioPlayer.musica_intro()
 	video_player.finished.connect(siguiente_video)
 	play_video(0)
 
@@ -36,12 +37,14 @@ func siguiente_video():
 
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_accept"):
+		AudioPlayer.sonido_menu("aceptar")
 		var ultimo = video_paths.size() - 1
 		if current_video_index < ultimo:
 			play_video(ultimo)
 		else:
 			_go_to_menu()
 	elif event.is_action_pressed("ui_cancel"):
+		AudioPlayer.sonido_menu("aceptar")
 		_go_to_menu()
 
 

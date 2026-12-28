@@ -16,4 +16,4 @@ func _on_volver_menu_pressed() -> void:
 
 
 func _on_salir_juego_pressed() -> void:
-	get_tree().quit()
+	AudioPlayer.salir()
