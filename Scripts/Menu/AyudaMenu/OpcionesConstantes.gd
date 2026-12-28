@@ -8,6 +8,7 @@ const config_file_name = "user://options.cfg"
 const section_name = "Options" 
 const sfx_volume_key_name = "sfx_volume"
 const music_volume_key_name = "music_volume" 
+const music_volume_default = 0.5  # Hasta que el jugador lo cambie en Opciones
 const fullscreen_key_name = "fullscreen"
 const vsync_key = "vsync"
 const msaa_2d_key = "msaa_2d" 

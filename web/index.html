@@ -23,13 +23,13 @@
   <a class="saltar" href="#jugar" data-i18n="saltar">Ir al juego</a>
 
   <header class="barra">
-    <a class="logo" href="#jugar"><img src="img/logo.png" width="437" height="100" alt="The X Quest"></a>
+    <a class="logo" href="#jugar"><img class="retrato" src="img/retrato.png" width="40" height="32" alt=""><img src="img/logo.png" width="437" height="100" alt="The X Quest"></a>
     <nav>
       <a href="#juego" data-i18n="navJuego">El juego</a>
       <a href="#personajes" data-i18n="navPersonajes">Personajes</a>
       <a href="#preguntas" data-i18n="navPreguntas">Preguntas</a>
     </nav>
-    <select id="idioma" aria-label="Idioma / Language">
+    <select id="idioma" name="idioma" aria-label="Idioma / Language">
       <option value="es">Español</option>
       <option value="cat">Català</option>
       <option value="en">English</option>
@@ -43,6 +43,7 @@
 
       <div class="pantalla" id="pantalla">
         <img src="img/portada.webp" width="937" height="527" alt="The X Quest" id="portada">
+        <span class="pulsa" aria-hidden="true" data-i18n="pulsa">Haz clic para empezar</span>
       </div>
 
       <div class="cajas">
@@ -78,10 +79,10 @@
       <div class="grupo">
         <h3 data-i18n="enDemo">En la demo</h3>
         <ul class="fila sprites">
-          <li><img src="img/protagonista.png" width="22" height="32" alt="" loading="lazy"><h4 data-i18n="p1">El protagonista</h4><p data-i18n="p1d">Heredó los poderes del Sol y de la Luna. Pelea con espada.</p></li>
-          <li><img src="img/manto.png" width="25" height="33" alt="" loading="lazy"><h4>Manto</h4><p data-i18n="p2d">Era humano hasta que perdió una pelea contra una bruja. Ahora ronda por el bosque.</p></li>
-          <li><img class="guardian" src="img/manto.png" width="25" height="33" alt="" loading="lazy"><h4 data-i18n="p3">Guardián del Templo</h4><p data-i18n="p3d">El jefe final. Conviene llegar al nivel 4.</p></li>
-          <li><img class="pato" src="img/pato.png" width="160" height="160" alt="" loading="lazy"><h4 data-i18n="p4">El pato mágico</h4><p data-i18n="p4d">Cura y guarda la partida. Nadie sabe por qué.</p></li>
+          <li><div class="escena bosque"><img src="img/protagonista.png" width="22" height="32" alt="" loading="lazy"></div><h4 data-i18n="p1">El protagonista</h4><p data-i18n="p1d">Heredó los poderes del Sol y de la Luna. Pelea con espada.</p></li>
+          <li><div class="escena aldea"><img src="img/manto.png" width="25" height="33" alt="" loading="lazy"></div><h4>Manto</h4><p data-i18n="p2d">Era humano hasta que perdió una pelea contra una bruja. Ahora ronda por el bosque.</p></li>
+          <li><div class="escena templo"><img class="guardian" src="img/manto.png" width="25" height="33" alt="" loading="lazy"></div><h4 data-i18n="p3">Guardián del Templo</h4><p data-i18n="p3d">El jefe final. Conviene llegar al nivel 4.</p></li>
+          <li><div class="escena estanque"><img class="pato" src="img/pato.png" width="160" height="160" alt="" loading="lazy"></div><h4 data-i18n="p4">El pato mágico</h4><p data-i18n="p4d">Cura y guarda la partida. Nadie sabe por qué.</p></li>
         </ul>
       </div>
       <div class="grupo">
@@ -106,27 +107,32 @@
   </main>
 
   <footer>
-    <div class="musica">
-      <h2 data-i18n="musica">Música del juego</h2>
-      <button type="button" data-pista="audio/bosque.mp3" aria-pressed="false" data-i18n="pista1">Bosque</button>
-      <button type="button" data-pista="audio/combate.mp3" aria-pressed="false" data-i18n="pista2">Combate</button>
-    </div>
     <div>
       <h2 data-i18n="equipo">Equipo</h2>
       <ul>
         <li><a href="https://alexcorrea.is-a.dev">Álex Correa</a></li>
-        <li>Manel Pando</li>
-        <li>Marcel Lejk</li>
+        <li><a href="https://github.com/Yurdat">Manel Pando</a></li>
+        <li><a href="https://github.com/marcelosans">Marcel Lejk</a></li>
       </ul>
     </div>
     <div>
       <h2 data-i18n="codigo">Código</h2>
       <ul>
         <li><a href="https://github.com/Alexcoti284/TheXQuest" data-i18n="codigo1">Juego y web</a></li>
-        <li><a href="https://github.com/marcelosans/Projecte-Joc" data-i18n="codigo2">Juego original (2024)</a></li>
-        <li><a href="https://github.com/marcelosans/Projecte-Web" data-i18n="codigo3">Web original (2024)</a></li>
       </ul>
     </div>
   </footer>
+
+  <!-- data-volumen: el tema del bosque está grabado bastante más alto que el de combate -->
+  <aside class="musica" id="musica" aria-label="Música del juego" data-i18n-aria="musica">
+    <button type="button" class="play" id="btn-musica" aria-pressed="false" aria-label="Reproducir música" data-i18n-aria="reproducir"></button>
+    <div>
+      <p><span id="musica-parada" data-i18n="musica">Música del juego</span><span id="musica-sonando" data-i18n="sonando" hidden>Reproduciendo</span><span class="barras" aria-hidden="true"><i></i><i></i><i></i></span></p>
+      <div class="pistas">
+        <button type="button" data-pista="audio/bosque.mp3" data-volumen="0.15" aria-pressed="true" data-i18n="pista1">Bosque</button>
+        <button type="button" data-pista="audio/combate.mp3" data-volumen="0.4" aria-pressed="false" data-i18n="pista2">Combate</button>
+      </div>
+    </div>
+  </aside>
 </body>
 </html>

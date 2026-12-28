@@ -54,7 +54,7 @@ func load_options():
 	var err = config.load(OpcionesConstantes.config_file_name)
 	
 	var sfx_volume = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.sfx_volume_key_name, 1)
-	var music_volume = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.music_volume_key_name, 1)
+	var music_volume = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.music_volume_key_name, OpcionesConstantes.music_volume_default)
 	var fullscreen = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.fullscreen_key_name, false)
 	var vsync = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.vsync_key, true)
 	var msaa_2d = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.msaa_2d_key, 0)

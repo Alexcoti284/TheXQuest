@@ -31,20 +31,51 @@ btnCompleta.addEventListener('click', async () => {
 // --- Música ---
 const audio = new Audio();
 audio.loop = true;
+const widget = document.getElementById('musica');
+const btnMusica = document.getElementById('btn-musica');
 const pistas = document.querySelectorAll('[data-pista]');
+let pista = pistas[0];
+
+function pintarMusica(sonando) {
+  widget.classList.toggle('sonando', sonando);
+  btnMusica.setAttribute('aria-pressed', sonando);
+  document.getElementById('musica-parada').hidden = sonando;
+  document.getElementById('musica-sonando').hidden = !sonando;
+  pistas.forEach(p => p.setAttribute('aria-pressed', p === pista));
+}
+
+function sonarMusica() {
+  if (audio.getAttribute('src') !== pista.dataset.pista) audio.src = pista.dataset.pista;
+  audio.volume = pista.dataset.volumen;
+  pintarMusica(true);
+  audio.play().catch(error => {
+    // AbortError: se ha pausado o cambiado de pista antes de que cargara
+    if (error.name !== 'AbortError') pararMusica();
+  });
+}
 
 function pararMusica() {
   audio.pause();
-  pistas.forEach(p => p.setAttribute('aria-pressed', 'false'));
+  pintarMusica(false);
 }
 
+btnMusica.addEventListener('click', () => (audio.paused ? sonarMusica() : pararMusica()));
 pistas.forEach(boton => boton.addEventListener('click', () => {
-  const sonando = boton.getAttribute('aria-pressed') === 'true';
-  pararMusica();
-  if (sonando) return;
-  audio.src = boton.dataset.pista;
-  audio.play().then(() => boton.setAttribute('aria-pressed', 'true')).catch(() => {});
+  pista = boton;
+  sonarMusica();
 }));
+// Pausa o reanuda desde las teclas multimedia o el propio navegador
+audio.addEventListener('pause', () => pintarMusica(!audio.paused));
+audio.addEventListener('play', () => pintarMusica(!audio.paused));
+
+// --- Menú: marca la sección que se está viendo ---
+const enlaces = document.querySelectorAll('.barra nav a');
+const observador = new IntersectionObserver(entradas => entradas.forEach(({ target, isIntersecting }) => {
+  const enlace = [...enlaces].find(e => e.hash === '#' + target.id);
+  if (isIntersecting) enlace.setAttribute('aria-current', 'true');
+  else enlace.removeAttribute('aria-current');
+}), { rootMargin: '-45% 0px -55% 0px' });
+enlaces.forEach(e => observador.observe(document.querySelector(e.hash)));
 
 // --- Idiomas: el español está en el HTML, el resto en idiomas.js ---
 const selector = document.getElementById('idioma');

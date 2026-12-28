@@ -8,13 +8,15 @@ var config = ConfigFile.new()
 func load_settings():
 	var err = config.load(OpcionesConstantes.config_file_name)
 	
-	if err != OK:
-		return
-	
 	var sfx_bus_index = AudioServer.get_bus_index(OpcionesConstantes.sfx_bus_name)
 	var music_bus_index = AudioServer.get_bus_index(OpcionesConstantes.music_bus_name)
+	
+	if err != OK:
+		AudioServer.set_bus_volume_db(music_bus_index, linear_to_db(OpcionesConstantes.music_volume_default))
+		return
+	
 	var sfx_volume = linear_to_db(config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.sfx_volume_key_name, 1))
-	var music_volume = linear_to_db(config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.music_volume_key_name, 1))
+	var music_volume = linear_to_db(config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.music_volume_key_name, OpcionesConstantes.music_volume_default))
 	var fullscreen = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.fullscreen_key_name, false)
 	var vsync = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.vsync_key, true)
 	var msaa_2d = config.get_value(OpcionesConstantes.section_name, OpcionesConstantes.msaa_2d_key, 0)

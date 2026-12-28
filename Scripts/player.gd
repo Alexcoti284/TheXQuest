@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var steps_before_encounter: int = 70  # Pasos mínimos antes de un posible encuentro
+@export var steps_before_encounter: int = 110  # Pasos mínimos antes de un posible encuentro
 @export var encounter_chance: float = 0.15  # Probabilidad de encuentro al llegar a esos pasos
 @export var speed: float = 100
 

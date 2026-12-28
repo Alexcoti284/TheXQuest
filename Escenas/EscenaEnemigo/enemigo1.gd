@@ -1,9 +1,9 @@
 extends Node2D
 
 var nombre: String = "Manto"
-var vida_max: int = 75
-var vida: int = 75
-var ataque: int = 13
+var vida_max: int = 60
+var vida: int = 60
+var ataque: int = 10
 var experiencia: int = 25
 var curas: int = 1  # Veces que puede curarse en un combate
 

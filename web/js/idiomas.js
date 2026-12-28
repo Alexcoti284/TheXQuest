@@ -23,7 +23,8 @@ const IDIOMAS = {
     q3: "Amb què està fet?", a3: "El joc, amb Godot 4.3 i GDScript. La web, amb HTML, CSS i JavaScript, sense llibreries.",
     q4: "Què canvia a la versió de Windows?", a4: "Inclou la intro en vídeo, que al navegador s'ha tret perquè pesa massa. La resta és igual.",
     q5: "De qui són els gràfics?", a5: "Els gràfics del joc i la intro són de Far East of Eden: Tengai Makyou Zero, i pertanyen als seus propietaris. Aquí només es fan servir amb finalitats educatives.",
-    musica: "Música del joc", pista1: "Bosc", pista2: "Combat", equipo: "Equip", codigo: "Codi", codigo1: "Joc i web", codigo2: "Joc original (2024)", codigo3: "Web original (2024)",
+    pulsa: "Fes clic per començar", sonando: "Reproduint", reproducir: "Reproduir música",
+    musica: "Música del joc", pista1: "Bosc", pista2: "Combat", equipo: "Equip", codigo: "Codi", codigo1: "Joc i web",
   },
   en: {
     saltar: "Skip to the game", navJuego: "The game", navPersonajes: "Characters", navPreguntas: "Questions",
@@ -48,7 +49,8 @@ const IDIOMAS = {
     q3: "What is it made with?", a3: "The game uses Godot 4.3 and GDScript. The website is plain HTML, CSS and JavaScript, with no libraries.",
     q4: "What is different in the Windows version?", a4: "It includes the video intro, which was left out of the browser version because it is too large. Everything else is the same.",
     q5: "Who owns the artwork?", a5: "The in-game graphics and the intro come from Far East of Eden: Tengai Makyou Zero and belong to their owners. They are used here for educational purposes only.",
-    musica: "Game music", pista1: "Forest", pista2: "Battle", equipo: "Team", codigo: "Code", codigo1: "Game and website", codigo2: "Original game (2024)", codigo3: "Original website (2024)",
+    pulsa: "Click to start", sonando: "Now playing", reproducir: "Play music",
+    musica: "Game music", pista1: "Forest", pista2: "Battle", equipo: "Team", codigo: "Code", codigo1: "Game and website",
   },
   pl: {
     saltar: "Przejdź do gry", navJuego: "Gra", navPersonajes: "Postacie", navPreguntas: "Pytania",
@@ -73,6 +75,7 @@ const IDIOMAS = {
     q3: "W czym powstała?", a3: "Gra w Godot 4.3 i GDScript. Strona w HTML, CSS i JavaScript, bez bibliotek.",
     q4: "Czym różni się wersja na Windows?", a4: "Zawiera filmowe intro, które w przeglądarce pominięto, bo zajmuje za dużo miejsca. Reszta jest taka sama.",
     q5: "Do kogo należy grafika?", a5: "Grafika z gry i intro pochodzą z Far East of Eden: Tengai Makyou Zero i należą do ich właścicieli. Tutaj służą wyłącznie celom edukacyjnym.",
-    musica: "Muzyka z gry", pista1: "Las", pista2: "Walka", equipo: "Zespół", codigo: "Kod", codigo1: "Gra i strona", codigo2: "Oryginalna gra (2024)", codigo3: "Oryginalna strona (2024)",
+    pulsa: "Kliknij, aby zacząć", sonando: "Odtwarzanie", reproducir: "Odtwórz muzykę",
+    musica: "Muzyka z gry", pista1: "Las", pista2: "Walka", equipo: "Zespół", codigo: "Kod", codigo1: "Gra i strona",
   },
 };
