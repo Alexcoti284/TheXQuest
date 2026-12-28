@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://5t7tgi23sdyf"]
+
+[ext_resource type="Script" path="res://Scripts/Menu/ranura.gd" id="1_ranura"]
+[ext_resource type="FontFile" uid="uid://cd53mcxbnjuyv" path="res://Assets/Fonts/Mondial Plus W01 Demi.ttf" id="2_numero"]
+[ext_resource type="FontFile" uid="uid://djq2m8cmyrcay" path="res://Assets/Fonts/VPPixel-Simplified.otf" id="3_pixel"]
+[ext_resource type="Texture2D" uid="uid://cjsxgn3i3s7qf" path="res://Assets/PortraitsCharacters/McPortrait.png" id="4_retrato"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+content_margin_left = 44.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+content_margin_left = 44.0
+bg_color = Color(0.13, 0.13, 0.13, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_elegida"]
+content_margin_left = 44.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.85, 0.3, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_foco"]
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 9.0
+expand_margin_top = 9.0
+expand_margin_right = 9.0
+expand_margin_bottom = 9.0
+
+[node name="Ranura" type="Button"]
+custom_minimum_size = Vector2(1000, 190)
+focus_neighbor_right = NodePath("Datos/Borrar")
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.85, 0.3, 1)
+theme_override_fonts/font = ExtResource("2_numero")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_elegida")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_elegida")
+theme_override_styles/focus = SubResource("StyleBoxFlat_foco")
+toggle_mode = true
+text = "1"
+alignment = 0
+script = ExtResource("1_ranura")
+
+[node name="Vacia" type="Label" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 60.0
+offset_right = 760.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_fonts/font = ExtResource("3_pixel")
+theme_override_font_sizes/font_size = 44
+text = "Partida vacía"
+vertical_alignment = 1
+
+[node name="Datos" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Retrato" type="TextureRect" parent="Datos"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 15.0
+offset_right = 330.0
+offset_bottom = 175.0
+mouse_filter = 2
+texture = ExtResource("4_retrato")
+
+[node name="Mapa" type="Label" parent="Datos"]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 32.0
+offset_right = 770.0
+offset_bottom = 92.0
+theme_override_fonts/font = ExtResource("3_pixel")
+theme_override_font_sizes/font_size = 48
+text = "Bosque Profundo"
+vertical_alignment = 1
+
+[node name="Nivel" type="Label" parent="Datos"]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 102.0
+offset_right = 530.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("3_pixel")
+theme_override_font_sizes/font_size = 36
+text = "Nivel 10"
+vertical_alignment = 1
+
+[node name="Vida" type="Label" parent="Datos"]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 102.0
+offset_right = 780.0
+offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("3_pixel")
+theme_override_font_sizes/font_size = 36
+text = "Vida 100/100"
+vertical_alignment = 1
+
+[node name="Borrar" type="Button" parent="Datos"]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 63.0
+offset_right = 960.0
+offset_bottom = 127.0
+focus_neighbor_left = NodePath("../..")
+theme_override_fonts/font = ExtResource("3_pixel")
+theme_override_font_sizes/font_size = 34
+text = "Borrar"
+
+[connection signal="focus_exited" from="Datos/Borrar" to="." method="_on_borrar_focus_exited"]
+[connection signal="pressed" from="Datos/Borrar" to="." method="_on_borrar_pressed"]

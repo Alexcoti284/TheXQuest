@@ -10,14 +10,15 @@
   --oro: #f1d78f;       /* color de la web original */
   --amarillo: #ffd94d;  /* opción seleccionada en el combate */
   --pixel: "VP Pixel", monospace;
-  --ancho: 1040px;
+  --ancho: 65rem;
   /* Cursor de menú de RPG: un triángulo hecho de píxeles */
   --cursor: polygon(0 0, 25% 0, 25% 14.3%, 50% 14.3%, 50% 28.6%, 75% 28.6%, 75% 42.9%, 100% 42.9%, 100% 57.1%, 75% 57.1%, 75% 71.4%, 50% 71.4%, 50% 85.7%, 25% 85.7%, 25% 100%, 0 100%);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 3.9rem; }
-body { margin: 0; font: 400 1.0625rem/1.65 "M PLUS Rounded 1c", system-ui, sans-serif; color: var(--azul); background: #fff; }
+/* Hasta 1920 px de ancho no cambia nada; a partir de ahí crece toda la página, que se mide en rem */
+html { font-size: clamp(100%, 25% + .625vw, 200%); scroll-behavior: smooth; scroll-padding-top: 3.9rem; }
+body { margin: 0; font: 400 1.0625rem/1.65 "M PLUS Rounded 1c", system-ui, sans-serif; color: var(--azul); background: #fff; overflow-wrap: break-word; }
 img, video { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
 ul { padding: 0; list-style: none; }
@@ -33,35 +34,35 @@ button, select { font: inherit; }
 /* Cabecera */
 .barra { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2.25rem; padding: .6rem clamp(1rem, 4vw, 2.5rem); background: #000; border-bottom: 2px solid #fff; color: #fff; font-family: var(--pixel); font-size: 1.4rem; line-height: 1.3; }
 .logo { margin-right: auto; display: flex; align-items: center; gap: .75rem; }
-.logo img { width: 180px; }
-.logo .retrato { box-sizing: content-box; width: 40px; border: 2px solid #fff; border-radius: 4px; image-rendering: pixelated; }
+.logo img { width: 11.25rem; }
+.logo .retrato { box-sizing: content-box; width: 2.5rem; border: 2px solid #fff; border-radius: 4px; image-rendering: pixelated; }
 .logo:hover .retrato { border-color: var(--amarillo); }
 .barra nav { display: flex; gap: 2.25rem; }
 .barra nav a { position: relative; text-decoration: none; padding: .4rem 0; }
-.barra nav a::before { content: ""; position: absolute; left: -16px; top: calc(50% - 7px); width: 8px; height: 14px; background: currentColor; clip-path: var(--cursor); opacity: 0; }
+.barra nav a::before { content: ""; position: absolute; left: -1rem; top: calc(50% - .4375rem); width: .5rem; height: .875rem; background: currentColor; clip-path: var(--cursor); opacity: 0; }
 .barra nav a:hover, .barra nav a[aria-current] { color: var(--amarillo); }
 .barra nav a:hover::before, .barra nav a[aria-current]::before { opacity: 1; }
 
 /* Idioma: donde se puede, el desplegable también se dibuja como una caja del juego */
-.barra select { min-height: 40px; padding: .2rem .75rem; color: #fff; background: #000; border: 2px solid #fff; border-radius: 4px; cursor: pointer; }
+.barra select { min-height: 2.5rem; padding: .2rem .75rem; color: #fff; background: #000; border: 2px solid #fff; border-radius: 4px; cursor: pointer; }
 .barra select:hover { color: var(--amarillo); border-color: var(--amarillo); }
 @supports (appearance: base-select) {
   .barra select, .barra ::picker(select) { appearance: base-select; }
   .barra select { width: 8.5rem; align-items: center; }
-  .barra select::picker-icon { content: ""; width: 8px; height: 14px; background: currentColor; clip-path: var(--cursor); rotate: 90deg; }
+  .barra select::picker-icon { content: ""; width: .5rem; height: .875rem; background: currentColor; clip-path: var(--cursor); rotate: 90deg; }
   .barra select:open::picker-icon { rotate: -90deg; }
   .barra ::picker(select) { margin-top: 6px; padding: .4rem; color: #fff; background: #000; border: 2px solid #fff; border-radius: 4px; }
-  .barra option { min-height: 40px; padding: .2rem .5rem; gap: .6rem; align-items: center; background: none; cursor: pointer; }
-  .barra option::checkmark { content: ""; width: 8px; height: 14px; background: currentColor; clip-path: var(--cursor); }
+  .barra option { min-height: 2.5rem; padding: .2rem .5rem; gap: .6rem; align-items: center; background: none; cursor: pointer; }
+  .barra option::checkmark { content: ""; width: .5rem; height: .875rem; background: currentColor; clip-path: var(--cursor); }
   .barra option:checked, .barra option:hover, .barra option:focus-visible { color: var(--amarillo); }
   .barra option:focus-visible { outline: none; background: #333; }
 }
 .barra :focus-visible, .consola :focus-visible { outline-color: var(--amarillo); }
 
 /* Pantalla de juego: imita la del combate, con las dos cajas debajo */
-.consola { position: relative; background: var(--azul); color: #fff; padding: clamp(1.25rem, 4vw, 2.5rem) 1rem clamp(3rem, 7vw, 5rem); }
+.consola { background: var(--azul); color: #fff; padding: clamp(1.25rem, 4vw, 2.5rem) 1rem clamp(3rem, 7vw, 5rem); }
 /* El ancho se adapta al alto de la ventana para que "Jugar" se vea sin bajar */
-.consola > * { max-width: clamp(620px, calc((100vh - 390px) * 16 / 9), var(--ancho)); margin-inline: auto; }
+.consola > * { max-width: clamp(38.75rem, calc((100vh - 24.4rem) * 16 / 9), var(--ancho)); margin-inline: auto; }
 h1 { font-size: clamp(1.7rem, 4.4vw, 2.9rem); margin-bottom: 1.5rem; }
 .pantalla { position: relative; aspect-ratio: 16 / 9; background: #000; border: 2px solid #fff; border-radius: 4px; overflow: hidden; }
 .pantalla:has(#portada:hover) { border-color: var(--amarillo); }
@@ -75,7 +76,7 @@ h1 { font-size: clamp(1.7rem, 4.4vw, 2.9rem); margin-bottom: 1.5rem; }
 .cajas { display: grid; grid-template-columns: 2fr 3fr; gap: 6px; margin-top: 6px; }
 .caja { background: #000; border: 2px solid #fff; border-radius: 4px; padding: 1.25rem 1.5rem; }
 .menu { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .35rem; font-family: var(--pixel); font-size: 1.5rem; line-height: 1.3; }
-.menu button, .menu a { min-height: 44px; padding: 0; border: 0; background: none; color: #fff; text-align: left; text-decoration: none; cursor: pointer; display: flex; align-items: center; }
+.menu button, .menu a { min-height: 2.75rem; padding: 0; border: 0; background: none; color: #fff; text-align: left; text-decoration: none; cursor: pointer; display: flex; align-items: center; }
 #btn-jugar { color: var(--amarillo); font-size: 2.1rem; }
 .menu button:hover:not(:disabled), .menu a:hover { color: var(--amarillo); }
 .menu button:disabled { color: #8a8a8a; cursor: default; }
@@ -86,65 +87,65 @@ h1 { font-size: clamp(1.7rem, 4.4vw, 2.9rem); margin-bottom: 1.5rem; }
 .controles dd { color: #c9cce6; line-height: 1.35; }
 
 /* El juego */
-.juego { max-width: 1240px; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.juego { max-width: 77.5rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem); display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .juego .texto > * + * { margin-top: 1.1rem; }
 .juego video { width: 100%; background: #000; border: 2px solid var(--azul); border-radius: 4px; }
 
-/* Borde de píxeles entre secciones */
-.consola::after, .personajes::before, .personajes::after { content: ""; position: absolute; inset: auto 0 0; max-width: none; height: 8px; background: conic-gradient(#fff 25%, transparent 0 50%, #fff 0 75%, transparent 0) 50% 0 / 16px 16px; }
-.personajes::before { inset: 0 0 auto; }
-
 /* Personajes */
-.personajes { position: relative; background: var(--oro); padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem); }
-.personajes > * { max-width: 1160px; margin-inline: auto; }
+.personajes { background: var(--oro); padding: clamp(3rem, 7vw, 5rem) clamp(1rem, 4vw, 2.5rem); }
+.personajes > * { max-width: 72.5rem; margin-inline: auto; }
 .grupo { margin-top: 2rem; }
 .grupo + .grupo { margin-top: 3.5rem; }
 h3 { font-size: 1.25rem; font-weight: 800; }
 h4 { font-family: var(--pixel); font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
 .fila { display: grid; gap: 2rem; margin-top: 1.25rem; }
 .sprites { grid-template-columns: repeat(4, 1fr); }
-.escena { height: 200px; margin-bottom: .9rem; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 14px; background: 50% 100% / cover; border: 2px solid var(--azul); border-radius: 4px; image-rendering: pixelated; }
+.escena { height: 12.5rem; margin-bottom: .9rem; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 14px; background: 50% 100% / cover; border: 2px solid var(--azul); border-radius: 4px; image-rendering: pixelated; }
 .bosque { background-image: url("../img/bosque.webp"); }
 .aldea { background-image: url("../img/aldea.webp"); }
 .templo { background-image: url("../img/templo.webp"); }
 .estanque { background-image: url("../img/estanque.webp"); }
-.sprites img { height: 132px; width: auto; image-rendering: pixelated; }
+.sprites img { height: 8.25rem; width: auto; image-rendering: pixelated; }
 .sprites li:hover img { animation: salto .4s steps(4) 2; }
 @keyframes salto { 50% { translate: 0 -16px; } }
 .sprites .guardian { filter: sepia(1) hue-rotate(-40deg) saturate(3.2) brightness(.8); }
-.sprites .pato { height: 96px; image-rendering: auto; }
+.sprites .pato { height: 6rem; image-rendering: auto; }
 .dibujos { grid-template-columns: 1fr 1fr; }
 .dibujos li { display: flex; align-items: flex-end; gap: 1.25rem; }
-.dibujos img { height: 300px; width: auto; }
+.dibujos img { height: 18.75rem; width: auto; }
 
 /* Preguntas */
-.preguntas { max-width: 1240px; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem); display: grid; grid-template-columns: 4fr 8fr; gap: 1.5rem 3rem; }
+.preguntas { max-width: 77.5rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2.5rem) 7.5rem; display: grid; grid-template-columns: 4fr 8fr; gap: 1.5rem 3rem; }
 details { border-bottom: 2px solid var(--azul); }
 summary { padding: 1rem 0; font-weight: 800; font-size: 1.125rem; cursor: pointer; display: flex; align-items: center; gap: .8rem; }
 summary::-webkit-details-marker { display: none; }
-summary::before { content: ""; flex: none; width: 8px; height: 14px; background: var(--rojo); clip-path: var(--cursor); }
+summary::before { content: ""; flex: none; width: .5rem; height: .875rem; background: var(--rojo); clip-path: var(--cursor); }
 [open] > summary::before { rotate: 90deg; }
 summary:hover { color: var(--rojo); }
 details p { max-width: 62ch; padding-bottom: 1.25rem; }
 
 /* Pie */
-footer { background: #000; color: #fff; padding: 3rem clamp(1rem, 4vw, 2.5rem); display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 2rem clamp(3rem, 10vw, 8rem); }
+footer { background: #000; color: #fff; padding: 3rem clamp(1rem, 4vw, 2.5rem); display: grid; grid-template-columns: 1fr auto; gap: 2rem; }
+footer ul { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .25rem 1.5rem; }
+footer div:last-child { text-align: right; }
 footer h2 { font-size: 1.5rem; margin-bottom: .6rem; }
 footer a:hover { color: var(--amarillo); }
 footer :focus-visible { outline-color: var(--amarillo); }
 
-/* Música: caja fija abajo a la derecha */
-.musica { position: fixed; right: 1rem; bottom: 1rem; z-index: 2; display: flex; align-items: center; gap: .9rem; padding: .6rem 1rem .6rem .7rem; background: #000; border: 2px solid #fff; border-radius: 4px; outline: 2px solid #000; color: #fff; font-family: var(--pixel); font-size: 1.3rem; line-height: 1.2; }
+/* Música: acompaña a la derecha y, al llegar al final, se queda encima del pie sin taparlo.
+   No ocupa altura: la caja sobresale hacia arriba, así no deja un hueco en la página. */
+.musica { position: sticky; bottom: clamp(0rem, 8vh - 1.5rem, 4.5rem); z-index: 2; height: 0; padding-right: clamp(1rem, 4vw, 2.5rem); display: flex; justify-content: flex-end; align-items: flex-end; }
+.reproductor { margin-bottom: 1.5rem; display: flex; align-items: center; gap: .9rem; padding: .6rem 1rem .6rem .7rem; background: #000; border: 2px solid #fff; border-radius: 4px; outline: 2px solid #000; color: #fff; font-family: var(--pixel); font-size: 1.3rem; line-height: 1.2; }
 .musica :focus-visible { outline-color: var(--amarillo); }
 .musica button { border: 0; background: none; color: #fff; cursor: pointer; }
 .musica p { display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; color: #c9cce6; }
-.play { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+.play { width: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center; }
 .musica .play { border: 2px solid #fff; border-radius: 4px; }
-.play::before { content: ""; width: 12px; height: 21px; background: currentColor; clip-path: var(--cursor); }
-.sonando .play::before { width: 14px; height: 18px; clip-path: none; background: linear-gradient(90deg, currentColor 5px, transparent 0 9px, currentColor 0); }
+.play::before { content: ""; width: .75rem; height: 1.3125rem; background: currentColor; clip-path: var(--cursor); }
+.sonando .play::before { width: .875rem; height: 1.125rem; clip-path: none; background: linear-gradient(90deg, currentColor 36%, transparent 0 64%, currentColor 0); }
 .musica .play:hover { color: var(--amarillo); border-color: var(--amarillo); }
 .pistas { display: flex; gap: 1rem; }
-.pistas button { min-height: 28px; padding: 0; }
+.pistas button { min-height: 1.75rem; padding: 0; }
 .pistas button:hover, .pistas button[aria-pressed="true"] { color: var(--amarillo); }
 .barras { display: none; align-items: flex-end; gap: 2px; height: 12px; }
 .sonando .barras { display: flex; }
@@ -157,21 +158,46 @@ footer :focus-visible { outline-color: var(--amarillo); }
   .cajas, .juego, .preguntas { grid-template-columns: 1fr; }
   .juego .texto { max-width: 62ch; }
   .sprites { grid-template-columns: 1fr 1fr; }
-  footer { padding-bottom: 7rem; }
+  .dibujos img { height: 13.75rem; }
+  .barra { column-gap: 1.5rem; }
+  .barra nav { gap: 1.5rem; }
+  .logo img { width: 7.8rem; }
 }
-@media (max-width: 620px) {
+/* La cabecera pasa a dos filas y deja de ser fija */
+@media (max-width: 760px) {
   html { scroll-padding-top: 0; }
   .barra { position: static; column-gap: .75rem; }
-  .logo img { width: 125px; }
   .barra select { width: 7.75rem; }
-  .barra nav { order: 3; width: 100%; justify-content: space-between; gap: 1rem; padding-left: 16px; }
-  .escena { height: 160px; }
-  .sprites img { height: 99px; }
-  .sprites .pato { height: 80px; }
-  .musica { padding: .4rem .7rem .4rem .4rem; }
+  .barra nav { order: 3; width: 100%; justify-content: space-between; gap: 1rem; padding-left: 1rem; }
+}
+@media (max-width: 360px) {
+  .logo .retrato { display: none; }
+  .barra nav { gap: .5rem; font-size: 1.25rem; }
+}
+/* Si no hay sitio al lado del juego, la caja de música se encoge mientras está parada: play y una nota */
+@media (max-width: 1100px), (max-aspect-ratio: 4/3), (max-height: 480px) {
+  .musica { bottom: 0; }
+  .reproductor { flex-direction: row-reverse; margin-bottom: 1.25rem; padding: .4rem .4rem .4rem .8rem; }
+  .musica:not(.sonando) .play + div { display: none; }
+  .musica:not(.sonando) .reproductor::after { content: ""; width: .9rem; height: 1.2rem; background: #fff; clip-path: polygon(50% 0, 66.7% 0, 66.7% 12.5%, 83.3% 12.5%, 83.3% 25%, 100% 25%, 100% 50%, 83.3% 50%, 83.3% 37.5%, 66.7% 37.5%, 66.7% 87.5%, 50% 87.5%, 50% 100%, 16.7% 100%, 16.7% 87.5%, 0 87.5%, 0 75%, 16.7% 75%, 16.7% 62.5%, 50% 62.5%); }
+}
+@media (max-width: 620px) {
+  .escena { height: 10rem; }
+  .sprites img { height: 6.2rem; }
+  .sprites .pato { height: 5rem; }
   .musica p { display: none; }
-  .dibujos, footer { grid-template-columns: 1fr; justify-content: start; }
-  .dibujos img { height: 220px; }
+  .dibujos { grid-template-columns: 1fr; }
+  footer ul { grid-auto-flow: row; }
+}
+/* Móvil tumbado: la cabecera fija se comería media pantalla */
+@media (max-height: 480px) {
+  html { scroll-padding-top: 0; }
+  .barra { position: static; }
+}
+/* Con el dedo hace falta más sitio para acertar */
+@media (pointer: coarse) {
+  .pistas button { min-height: 2.75rem; }
+  footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -2,16 +2,15 @@
 
 [ext_resource type="Script" path="res://Scripts/Menu/menu_inicio.gd" id="1_v8dm3"]
 [ext_resource type="Texture2D" uid="uid://b418x7uudi3k0" path="res://Assets/Menu/Menu_Animacion/fila-3-columna-4.png" id="2_0bkr4"]
-[ext_resource type="Texture2D" uid="uid://b5w3sor3wlpc1" path="res://Assets/New Piskel.png" id="3_2mrhw"]
 [ext_resource type="PackedScene" uid="uid://vegxgrfqg6h8" path="res://Escenas/Menu/MenuOpciones.tscn" id="3_diu3y"]
 [ext_resource type="FontFile" uid="uid://djq2m8cmyrcay" path="res://Assets/Fonts/VPPixel-Simplified.otf" id="4_oqnne"]
-[ext_resource type="Texture2D" uid="uid://cjsxgn3i3s7qf" path="res://Assets/PortraitsCharacters/McPortrait.png" id="5_s4x76"]
-[ext_resource type="FontFile" uid="uid://cd53mcxbnjuyv" path="res://Assets/Fonts/Mondial Plus W01 Demi.ttf" id="6_al1iq"]
+[ext_resource type="PackedScene" uid="uid://5t7tgi23sdyf" path="res://Escenas/Menu/Ranura.tscn" id="7_ranura"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0olsu"]
 bg_color = Color(0, 0, 0.764706, 0.666667)
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_ranuras"]
+resource_local_to_scene = false
 
 [node name="Control" type="Control"]
 layout_mode = 3
@@ -79,82 +78,6 @@ layout_mode = 1
 offset_top = 30.0
 offset_bottom = 30.0
 
-[node name="ContainerInfoPlayer" type="HBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.25
-anchor_top = 0.822222
-anchor_right = 0.75
-anchor_bottom = 1.0
-offset_top = -110.0
-offset_bottom = -70.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="InformacionPlayer" type="NinePatchRect" parent="ContainerInfoPlayer"]
-layout_mode = 2
-size_flags_horizontal = 3
-texture = ExtResource("3_2mrhw")
-patch_margin_left = 8
-patch_margin_top = 8
-patch_margin_right = 8
-patch_margin_bottom = 8
-
-[node name="LvlActual" type="Label" parent="ContainerInfoPlayer/InformacionPlayer"]
-layout_mode = 2
-offset_left = 60.0
-offset_top = 137.0
-offset_right = 153.0
-offset_bottom = 169.0
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("4_oqnne")
-theme_override_font_sizes/font_size = 26
-text = "Rank 10
-"
-horizontal_alignment = 1
-
-[node name="MapaActual" type="Label" parent="ContainerInfoPlayer/InformacionPlayer"]
-layout_mode = 2
-offset_left = 594.0
-offset_top = 39.0
-offset_right = 771.0
-offset_bottom = 71.0
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("4_oqnne")
-theme_override_font_sizes/font_size = 26
-text = "Entrada Bosque
-"
-horizontal_alignment = 2
-
-[node name="Vida" type="Label" parent="ContainerInfoPlayer/InformacionPlayer"]
-layout_mode = 2
-offset_left = 594.0
-offset_top = 89.0
-offset_right = 771.0
-offset_bottom = 121.0
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("4_oqnne")
-theme_override_font_sizes/font_size = 26
-text = "Vida 100/100"
-horizontal_alignment = 2
-
-[node name="Borrar" type="Button" parent="ContainerInfoPlayer/InformacionPlayer"]
-layout_mode = 2
-offset_left = 620.0
-offset_top = 138.0
-offset_right = 775.0
-offset_bottom = 180.0
-theme_override_fonts/font = ExtResource("4_oqnne")
-theme_override_font_sizes/font_size = 24
-text = "Borrar"
-
-[node name="ImagenPortait" type="Sprite2D" parent="ContainerInfoPlayer"]
-position = Vector2(106, 79)
-scale = Vector2(3, 3)
-texture = ExtResource("5_s4x76")
-
 [node name="BarraNegraIzq" type="ColorRect" parent="."]
 layout_mode = 0
 offset_right = 200.0
@@ -169,57 +92,30 @@ offset_bottom = 900.0
 color = Color(0, 0, 0, 1)
 metadata/_edit_lock_ = true
 
-[node name="ContainerNum" type="VBoxContainer" parent="."]
-layout_mode = 2
-offset_left = 427.0
-offset_top = 213.0
-offset_right = 507.0
-offset_bottom = 554.0
+[node name="Ranuras" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 195.0
+offset_right = 1300.0
+offset_bottom = 825.0
+theme_override_constants/separation = 30
 
-[node name="Num1" type="Button" parent="ContainerNum"]
+[node name="Ranura1" parent="Ranuras" instance=ExtResource("7_ranura")]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.85, 0.3, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.85, 0.3, 1)
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("6_al1iq")
-theme_override_font_sizes/font_size = 40
-toggle_mode = true
 button_group = SubResource("ButtonGroup_ranuras")
 text = "1"
-flat = true
 
-[node name="Num2" type="Button" parent="ContainerNum"]
+[node name="Ranura2" parent="Ranuras" instance=ExtResource("7_ranura")]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.85, 0.3, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.85, 0.3, 1)
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("6_al1iq")
-theme_override_font_sizes/font_size = 40
-toggle_mode = true
 button_group = SubResource("ButtonGroup_ranuras")
 text = "2"
-flat = true
 
-[node name="Num3" type="Button" parent="ContainerNum"]
+[node name="Ranura3" parent="Ranuras" instance=ExtResource("7_ranura")]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.85, 0.3, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 0.85, 0.3, 1)
-theme_override_constants/outline_size = 10
-theme_override_fonts/font = ExtResource("6_al1iq")
-theme_override_font_sizes/font_size = 40
-toggle_mode = true
 button_group = SubResource("ButtonGroup_ranuras")
 text = "3"
-flat = true
 
 [connection signal="pressed" from="Content/Opciones" to="." method="open_options"]
 [connection signal="pressed" from="Content/Salir" to="." method="quit"]
 [connection signal="pressed" from="Content/Iniciar" to="." method="_on_start_game_button_pressed"]
-[connection signal="pressed" from="ContainerInfoPlayer/InformacionPlayer/Borrar" to="." method="_on_borrar_pressed"]
 [connection signal="close" from="OptionsMenu" to="." method="close_options"]

@@ -66,4 +66,7 @@ func nueva(n: int):
 
 func borrar(n: int):
 	if FileAccess.file_exists(_ruta(n)):
+		# El navegador solo guarda los cambios al cerrar un archivo escrito: sin
+		# vaciarlo antes, la partida borrada volvería a salir al recargar la página
+		FileAccess.open(_ruta(n), FileAccess.WRITE).close()
 		DirAccess.remove_absolute(_ruta(n))
