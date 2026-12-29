@@ -16,7 +16,7 @@ RPG 2D con exploración, combates por turnos y un jefe final, hecho con **Godot 
 3. En Godot: **Importar** → selecciona `project.godot`.
 4. Espera a que termine la primera importación y pulsa **F5**. Los errores de recursos no importados que salgan esa primera vez son normales.
 
-Desde **Proyecto → Exportar** (la primera vez Godot pide descargar las plantillas):
+Para exportar el juego, ve a **Proyecto → Exportar** (la primera vez, Godot pide descargar las plantillas) y elige una de estas opciones:
 
 - **TheXQuest:** el `.exe` de Windows, en `build/` (créala antes si no existe).
 - **Web:** la versión para navegador, en `web/jugar/`. No lleva la intro en vídeo porque pesa demasiado. Hay que volver a exportarla cuando cambia el juego.
