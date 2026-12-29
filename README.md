@@ -8,7 +8,9 @@
 ![GDScript](https://img.shields.io/badge/GDScript-355570)
 ![Plataformas](https://img.shields.io/badge/Web%20%7C%20Windows-2E7D32)
 
-### [▶ Jugar en el navegador](https://alexcorrea.is-a.dev/thexquest/) · [Descargar para Windows](https://github.com/Alexcoti284/TheXQuest/releases/latest)
+<a href="https://alexcorrea.is-a.dev/thexquest/"><img src="docs/boton-jugar.png" width="300" alt="Jugar en el navegador"></a>
+&nbsp;
+<a href="https://github.com/Alexcoti284/TheXQuest/releases/latest"><img src="docs/boton-windows.png" width="300" alt="Descargar para Windows"></a>
 
 ![Una partida: el bosque, un combate, el templo y el jefe final](docs/partida.gif)
 
@@ -22,7 +24,9 @@ The X Quest nació en 2024 como proyecto en equipo del ciclo de Desarrollo de Ap
 
 ### Explora el bosque
 
-Siete mapas conectados, de la entrada del bosque al templo, con caminos a dos alturas. Si encuentras al **pato mágico**, acércate y pulsa <kbd>E</kbd>: te cura y guarda la partida.
+Siete mapas conectados, de la entrada del bosque al templo, con caminos a dos alturas.
+
+Si encuentras al **pato mágico**, acércate y pulsa <kbd>E</kbd>: te cura y guarda la partida.
 
 <p align="center">
   <img src="docs/bosque.png" width="49%" alt="El protagonista en un camino del bosque, junto a un estanque">
@@ -31,63 +35,116 @@ Siete mapas conectados, de la entrada del bosque al templo, con caminos a dos al
 
 ### Combate por turnos
 
-<img src="docs/combate.png" align="left" width="50%" alt="Combate contra Manto, con el menú Atacar, Objeto y Huir">
+Los enemigos aparecen mientras caminas. En cada turno decides tú, y luego les toca a ellos.
 
-Ataca, usa una poción o huye. Hay golpes críticos, y los enemigos malheridos pueden curarse o escapar.
-
-Cada victoria da experiencia para subir de nivel y, con suerte, una poción.
-
-<br clear="both">
+<table>
+  <tr>
+    <td width="33%"><img src="docs/combate.png" alt="Combate contra Manto, con el menú Atacar, Objeto y Huir"></td>
+    <td width="33%"><img src="docs/pocion.png" alt="Menú de objetos con tres pociones pequeñas"></td>
+    <td width="33%"><img src="docs/victoria.png" alt="Mensaje de victoria con la experiencia ganada"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Elige</b><br>Ataca, usa un objeto o huye. Algunos golpes son críticos.</td>
+    <td align="center" valign="top"><b>Aguanta</b><br>Las pociones curan 40 puntos. El enemigo también puede curarse.</td>
+    <td align="center" valign="top"><b>Mejora</b><br>Gana experiencia, sube de nivel y, con suerte, consigue otra poción.</td>
+  </tr>
+</table>
 
 ### Derrota al guardián
 
-<img src="docs/jefe.png" align="right" width="50%" alt="Combate contra el Guardián del Templo">
-
-El **Guardián del Templo** tiene 240 puntos de vida, y de este combate no se puede huir.
-
-Conviene llegar al nivel 4.
-
-<br clear="both">
+<table>
+  <tr>
+    <td width="60%"><img src="docs/jefe.png" alt="Combate contra el Guardián del Templo"></td>
+    <td width="40%">
+      <b>Guardián del Templo</b><br><br>
+      Vida: <b>240</b><br>
+      Ataque: <b>22</b><br>
+      Se cura: <b>hasta 2 veces</b><br>
+      Huir: <b>imposible</b><br>
+      Nivel recomendado: <b>4</b>
+    </td>
+  </tr>
+</table>
 
 ### Guarda y sigue cuando quieras
 
-<img src="docs/menu.png" align="left" width="50%" alt="Menú con tres ranuras de guardado">
-
-Tres ranuras de guardado, también en el navegador.
-
-En las opciones se ajustan el volumen de la música y de los efectos, la pantalla completa, el V-Sync y el antialiasing.
-
-<br clear="both">
+<table>
+  <tr>
+    <td width="40%">
+      <b>Tres ranuras de guardado</b><br>
+      También funcionan en el navegador.<br><br>
+      <b>Opciones</b><br>
+      Volumen de música y efectos, pantalla completa, V-Sync y antialiasing.
+    </td>
+    <td width="60%"><img src="docs/menu.png" alt="Menú con tres ranuras de guardado"></td>
+  </tr>
+</table>
 
 ## Controles
 
-| Tecla | Acción |
-|:---:|---|
-| <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o flechas | Moverse |
-| <kbd>Espacio</kbd> o <kbd>Enter</kbd> | Confirmar en menús y combate, saltar la intro |
-| <kbd>E</kbd> | Curarse y guardar junto al pato mágico |
-| <kbd>K</kbd> / <kbd>L</kbd> | Guardar / cargar partida |
-| <kbd>Esc</kbd> | Abrir y cerrar la pausa |
+<table>
+  <tr>
+    <th width="400">Tecla</th>
+    <th width="600">Acción</th>
+  </tr>
+  <tr>
+    <td align="center"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o flechas</td>
+    <td>Moverse</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>Espacio</kbd> o <kbd>Enter</kbd></td>
+    <td>Confirmar en menús y combate, saltar la intro</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>E</kbd></td>
+    <td>Curarse y guardar junto al pato mágico</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>K</kbd> / <kbd>L</kbd></td>
+    <td>Guardar / cargar partida</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>Esc</kbd></td>
+    <td>Abrir y cerrar la pausa</td>
+  </tr>
+</table>
 
 ## Cómo está hecho
 
-El juego usa **Godot 4.3** y **GDScript**. La web es HTML, CSS y JavaScript sin librerías, y está en español, catalán, inglés y polaco.
+Hecho con **Godot 4.3** y **GDScript**. Este es el recorrido de una partida:
 
-```mermaid
-flowchart LR
-    Intro --> Menú --> Mapas
-    Mapas <--> Combate
-    Mapas --> Jefe[Jefe final] --> Final[Pantalla final]
-```
+![Intro, menú y mapas; de los mapas se va y se vuelve del combate, y se llega al jefe final y a la pantalla final](docs/diagrama.png)
 
-| Carpeta | Contenido |
-|---|---|
-| `Escenas/` | Mapas, combate, menús, HUD y personajes |
-| `Scripts/` | Lógica del juego |
-| `Nodes/` | Piezas reutilizables del menú |
-| `Assets/` | Gráficos, música, efectos, vídeos y fuentes |
-| `inventario/` | Objetos del juego, como recursos de Godot |
-| `web/` | Página web, con la demo jugable |
+<table>
+  <tr>
+    <th width="300">Carpeta</th>
+    <th width="700">Contenido</th>
+  </tr>
+  <tr>
+    <td><code>Escenas/</code></td>
+    <td>Mapas, combate, menús, HUD y personajes</td>
+  </tr>
+  <tr>
+    <td><code>Scripts/</code></td>
+    <td>Lógica del juego</td>
+  </tr>
+  <tr>
+    <td><code>Nodes/</code></td>
+    <td>Piezas reutilizables del menú</td>
+  </tr>
+  <tr>
+    <td><code>Assets/</code></td>
+    <td>Gráficos, música, efectos, vídeos y fuentes</td>
+  </tr>
+  <tr>
+    <td><code>inventario/</code></td>
+    <td>Objetos del juego, como recursos de Godot</td>
+  </tr>
+  <tr>
+    <td><code>web/</code></td>
+    <td>Página web, con la demo jugable</td>
+  </tr>
+</table>
 
 Todos los mapas comparten un mismo script, `Scripts/Mapas/mapa.gd`, y el combate está en `Scripts/combate.gd`.
 
@@ -98,20 +155,40 @@ Todos los mapas comparten un mismo script, `Scripts/Mapas/mapa.gd`, y el combate
 
 Guardan los datos que se comparten entre escenas:
 
-| Autoload | Función |
-|---|---|
-| `PlayerStats` | Vida, nivel, experiencia y objetos |
-| `PlayerPosition` | Mapa y posición actuales, viajes entre mapas |
-| `Partidas` | Guardar, cargar y borrar partidas en JSON |
-| `GameState` | Indica si el próximo combate es el del jefe |
-| `AudioPlayer` | Música y efectos de sonido |
-| `ManagerDeMenu` | Carga las opciones y configura el mando y la pausa |
+<table>
+  <tr>
+    <th width="300">Autoload</th>
+    <th width="700">Función</th>
+  </tr>
+  <tr>
+    <td><code>PlayerStats</code></td>
+    <td>Vida, nivel, experiencia y objetos</td>
+  </tr>
+  <tr>
+    <td><code>PlayerPosition</code></td>
+    <td>Mapa y posición actuales, viajes entre mapas</td>
+  </tr>
+  <tr>
+    <td><code>Partidas</code></td>
+    <td>Guardar, cargar y borrar partidas en JSON</td>
+  </tr>
+  <tr>
+    <td><code>GameState</code></td>
+    <td>Indica si el próximo combate es el del jefe</td>
+  </tr>
+  <tr>
+    <td><code>AudioPlayer</code></td>
+    <td>Música y efectos de sonido</td>
+  </tr>
+  <tr>
+    <td><code>ManagerDeMenu</code></td>
+    <td>Carga las opciones y configura el mando y la pausa</td>
+  </tr>
+</table>
 
 </details>
 
 ## Ejecutar el proyecto
-
-### El juego
 
 1. Instala [Godot 4.3](https://godotengine.org/download/archive/4.3-stable/) (versión estándar, no .NET).
 2. Clona el repositorio:
@@ -126,25 +203,14 @@ Guardan los datos que se comparten entre escenas:
 > [!NOTE]
 > La primera vez pueden salir errores de recursos no importados. Es normal.
 
-### La web
-
-```bash
-python -m http.server 8000 --directory web
-```
-
-Abre `http://localhost:8000`. Si abres `index.html` con doble clic, el juego no carga.
-
 <details>
-<summary><b>Exportar y publicar</b></summary>
+<summary><b>Exportar para Windows</b></summary>
 
 <br>
 
-En Godot, ve a **Proyecto → Exportar** (la primera vez pide descargar las plantillas) y elige una opción:
-
-- **TheXQuest:** el `.exe` de Windows, en `build/`. Crea antes la carpeta si no existe.
-- **Web:** la versión para navegador, en `web/jugar/`. No lleva la intro en vídeo porque pesa demasiado. Hay que volver a exportarla cuando cambia el juego.
-
-Para publicar la web, `web/Dockerfile` la sirve con Nginx y el juego comprimido (de 35 a unos 8 MB).
+1. Crea la carpeta `build/` si no existe.
+2. En Godot, ve a **Proyecto → Exportar** y elige **TheXQuest**. La primera vez pide descargar las plantillas.
+3. El `.exe` se guarda en `build/`.
 
 </details>
 
