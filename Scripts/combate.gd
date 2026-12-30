@@ -19,6 +19,7 @@ const ALTURA_SPRITE = {"idle": 608, "attack": 585, "runAway": 604, "victory": 56
 @onready var transicion = $TransicionAnimacion
 
 var jefe: bool = false
+var saltar: bool = false  # el jugador ha pulsado para pasar el mensaje
 
 
 func _ready():
@@ -178,11 +179,22 @@ func activar_menu(activo: bool):
 		boton.disabled = not activo
 
 
+# Enseña un mensaje. Se pasa solo, o antes con Enter, Espacio o un clic
 func mostrar(texto: String, segundos: float = 1.4):
 	$Dialogo/Label.text = texto
 	$Dialogo.show()
-	await espera(segundos)
+	saltar = false
+	var reloj = get_tree().create_timer(segundos)
+	while reloj.time_left > 0 and not saltar:
+		await get_tree().process_frame
 	$Dialogo.hide()
+
+
+func _input(event):
+	if event.is_action_pressed("ui_accept"):
+		saltar = true
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		saltar = true
 
 
 func espera(segundos: float):

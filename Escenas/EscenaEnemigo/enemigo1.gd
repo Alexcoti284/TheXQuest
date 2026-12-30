@@ -1,10 +1,10 @@
 extends Node2D
 
 var nombre: String = "Manto"
-var vida_max: int = 60
-var vida: int = 60
-var ataque: int = 10
-var experiencia: int = 40
+var vida_max: int = 50
+var vida: int = 50
+var ataque: int = 9
+var experiencia: int = 60
 var curas: int = 1  # Veces que puede curarse en un combate
 
 
@@ -12,16 +12,16 @@ func preparar(jefe: bool):
 	if jefe:
 		nombre = "Guardián del Templo"
 		vida_max = 240
-		ataque = 22
+		ataque = 20
 		experiencia = 100
 		curas = 2
 		$AnimatedSprite2D.scale *= 1.25
 		$AnimatedSprite2D.modulate = Color(1.0, 0.55, 0.45)
 	else:
-		# Los enemigos se hacen algo más fuertes a la vez que el jugador
-		vida_max += 10 * (PlayerStats.level - 1)
-		ataque += 2 * (PlayerStats.level - 1)
-		experiencia += 5 * (PlayerStats.level - 1)
+		# Crecen mucho menos que el jugador: subir de nivel tiene que notarse
+		vida_max += 4 * (PlayerStats.level - 1)
+		ataque += PlayerStats.level - 1
+		experiencia += 15 * (PlayerStats.level - 1)
 	vida = vida_max
 
 

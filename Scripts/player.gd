@@ -1,12 +1,9 @@
 extends CharacterBody2D
 
-@export var steps_before_encounter: int = 110  # Pasos mínimos antes de un posible encuentro
-@export var encounter_chance: float = 0.15  # Probabilidad de encuentro al llegar a esos pasos
 @export var speed: float = 100
+@export var run_multiplier: float = 1.75  # Velocidad al mantener Shift
 
 @onready var animated_sprite = $AnimatedSprite2D
-
-var steps_taken: int = 0
 
 
 func _ready():
@@ -15,12 +12,14 @@ func _ready():
 
 func _physics_process(_delta):
 	var direccion = Input.get_vector("left", "right", "up", "down")
-	velocity = direccion * speed
+	var ritmo = run_multiplier if Input.is_action_pressed("run") else 1.0
+	velocity = direccion * speed * ritmo
+	animated_sprite.speed_scale = ritmo
 	player_sprite_animation()
+	var antes = position
 	move_and_slide()
 	guardar_posicion()
-	if direccion != Vector2.ZERO:
-		handle_step()
+	avanzar(position.distance_to(antes))
 
 
 # El jugador camina por el nivel bajo (colisión 1) o por el alto (colisión 2)
@@ -37,17 +36,18 @@ func guardar_posicion():
 	PlayerPosition.nivel_alto = get_collision_mask_value(2)
 
 
-func handle_step():
-	steps_taken += 1
-	if steps_taken < steps_before_encounter:
+# Los encuentros dependen de la distancia recorrida: correr no hace que salgan más
+func avanzar(distancia: float):
+	if PlayerPosition.viajando:
 		return
-	steps_taken = 0
-	if randf() < encounter_chance:
+	PlayerPosition.distancia_encuentro -= distancia
+	if PlayerPosition.distancia_encuentro <= 0:
 		trigger_encounter()
 
 
 func trigger_encounter(jefe: bool = false):
 	GameState.combate_jefe = jefe
+	PlayerPosition.sortear_encuentro()
 	set_physics_process(false)
 	get_tree().change_scene_to_file.call_deferred("res://Escenas/combate.tscn")
 

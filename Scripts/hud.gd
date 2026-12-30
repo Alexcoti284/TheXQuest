@@ -19,10 +19,10 @@ func _process(_delta):
 	texto.text = "Nv %d   %d/%d   Pociones %d" % [PlayerStats.level, PlayerStats.health, PlayerStats.maxHealth, pociones]
 
 
-func aviso(mensaje: String):
+func aviso(mensaje: String, segundos: float = 1.2):
 	label_aviso.text = mensaje
 	label_aviso.modulate.a = 1.0
 	label_aviso.show()
 	var tween = create_tween()
-	tween.tween_interval(1.2)
+	tween.tween_interval(segundos)
 	tween.tween_property(label_aviso, "modulate:a", 0.0, 0.5)

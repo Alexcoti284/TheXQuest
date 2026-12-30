@@ -23,3 +23,11 @@ func _ready():
 	gamepad_event.button_index = JOY_BUTTON_B
 	if !InputMap.action_has_event("ui_cancel", gamepad_event):
 		InputMap.action_add_event("ui_cancel", gamepad_event)
+
+	# WASD también mueve por los menús, igual que en los mapas
+	var teclas = {"ui_up": KEY_W, "ui_left": KEY_A, "ui_down": KEY_S, "ui_right": KEY_D}
+	for accion in teclas:
+		key_event = InputEventKey.new()
+		key_event.physical_keycode = teclas[accion]
+		if !InputMap.action_has_event(accion, key_event):
+			InputMap.action_add_event(accion, key_event)
