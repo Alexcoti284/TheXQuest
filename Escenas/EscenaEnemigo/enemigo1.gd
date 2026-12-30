@@ -11,8 +11,8 @@ var curas: int = 1  # Veces que puede curarse en un combate
 func preparar(jefe: bool):
 	if jefe:
 		nombre = "Guardián del Templo"
-		vida_max = 240
-		ataque = 20
+		vida_max = 270
+		ataque = 25
 		experiencia = 100
 		curas = 2
 		$AnimatedSprite2D.scale *= 1.25

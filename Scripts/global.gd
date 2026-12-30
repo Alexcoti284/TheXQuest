@@ -5,8 +5,8 @@ const MAPA_INICIAL = "res://Escenas/forest/Test.tscn"
 const POSICION_INICIAL = Vector2(254, 240)
 
 # Distancia que se recorre entre un combate y el siguiente (un mapa mide unos 500)
-const ENCUENTRO_MIN = 1800.0
-const ENCUENTRO_MAX = 3400.0
+const ENCUENTRO_MIN = 1400.0
+const ENCUENTRO_MAX = 2600.0
 
 # Mapas en los que se puede jugar (y guardar), con el nombre que ve el jugador
 const MAPAS = {
