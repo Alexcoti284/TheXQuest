@@ -28,7 +28,7 @@ The X Quest nació en 2024 como proyecto en equipo del ciclo de Desarrollo de Ap
 
 Siete mapas conectados, de la entrada del bosque al templo, con caminos a dos alturas.
 
-**Mantén <kbd>Shift</kbd> para correr:** vas a más del doble de velocidad y correr no hace que salten más combates.
+**Mantén <kbd>Shift</kbd> para correr:** vas casi al doble de velocidad y correr no hace que salten más combates.
 
 Si encuentras al **pato mágico**, acércate y pulsa <kbd>E</kbd>: te cura y guarda la partida.
 

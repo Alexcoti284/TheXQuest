@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed: float = 100
-@export var run_multiplier: float = 2.25  # Velocidad al mantener Shift
+@export var run_multiplier: float = 1.9  # Velocidad al mantener Shift
 
 @onready var animated_sprite = $AnimatedSprite2D
 
