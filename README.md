@@ -12,6 +12,8 @@
 &nbsp;
 <a href="https://github.com/Alexcoti284/TheXQuest/releases/latest"><img src="docs/boton-windows.png" width="300" alt="Descargar para Windows"></a>
 
+### Mantén <kbd>Shift</kbd> para correr
+
 ![Una partida: el bosque, un combate, el templo y el jefe final](docs/partida.gif)
 
 </div>
@@ -24,7 +26,9 @@ The X Quest nació en 2024 como proyecto en equipo del ciclo de Desarrollo de Ap
 
 ### Explora el bosque
 
-Siete mapas conectados, de la entrada del bosque al templo, con caminos a dos alturas. Mantén <kbd>Shift</kbd> para recorrerlos corriendo.
+Siete mapas conectados, de la entrada del bosque al templo, con caminos a dos alturas.
+
+**Mantén <kbd>Shift</kbd> para correr:** vas a más del doble de velocidad y correr no hace que salten más combates.
 
 Si encuentras al **pato mágico**, acércate y pulsa <kbd>E</kbd>: te cura y guarda la partida.
 
@@ -57,11 +61,11 @@ Los enemigos aparecen de vez en cuando mientras exploras. En cada turno decides 
     <td width="60%"><img src="docs/jefe.png" alt="Combate contra el Guardián del Templo"></td>
     <td width="40%">
       <b>Guardián del Templo</b><br><br>
-      Vida: <b>240</b><br>
-      Ataque: <b>20</b><br>
+      Vida: <b>270</b><br>
+      Ataque: <b>25</b><br>
       Se cura: <b>hasta 2 veces</b><br>
       Huir: <b>imposible</b><br>
-      Nivel recomendado: <b>3</b>
+      Nivel recomendado: <b>5</b>
     </td>
   </tr>
 </table>
@@ -93,11 +97,11 @@ Los enemigos aparecen de vez en cuando mientras exploras. En cada turno decides 
   </tr>
   <tr>
     <td align="center"><kbd>Shift</kbd></td>
-    <td>Correr (mantener pulsado)</td>
+    <td><b>Correr (mantener pulsado)</b></td>
   </tr>
   <tr>
     <td align="center"><kbd>Espacio</kbd> o <kbd>Enter</kbd></td>
-    <td>Confirmar, pasar los mensajes del combate y saltar la intro</td>
+    <td>Confirmar, pasar mensajes y animaciones del combate (también con clic) y saltar la intro</td>
   </tr>
   <tr>
     <td align="center"><kbd>E</kbd></td>
