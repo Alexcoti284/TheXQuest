@@ -87,7 +87,7 @@ h1 .debajo { display: block; margin-top: .3em; font-size: .5em; color: #fff; }
 .menu button:disabled { color: #8a8a8a; cursor: default; }
 #nota-movil { display: none; color: var(--amarillo); }
 @media (hover: none) and (pointer: coarse) { #nota-movil { display: block; } }
-.controles { display: grid; gap: .6rem 1.5rem; margin-top: 1rem; }
+.controles { display: grid; gap: .35rem 1.5rem; margin-top: .75rem; }
 .controles dt { font-family: var(--pixel); font-size: 1.25rem; line-height: 1.3; }
 .controles dd { color: #c9cce6; line-height: 1.35; }
 

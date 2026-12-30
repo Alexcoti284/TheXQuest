@@ -20,6 +20,9 @@ func _ready():
 
 	hud = HUD.instantiate()
 	add_child(hud)
+	if Partidas.recien_creada:
+		Partidas.recien_creada = false
+		hud.aviso("Mantén Shift para correr", 4.0)
 
 	MainTrans.show()
 	sceneTransitionAnimation.play("fade_in")

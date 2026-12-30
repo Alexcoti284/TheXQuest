@@ -4,6 +4,7 @@ extends Node
 const RANURAS = 3
 
 var ranura: int = 1  # ranura con la que se está jugando
+var recien_creada: bool = false  # para enseñar la ayuda al empezar una partida nueva
 
 
 func _ruta(n: int) -> String:
@@ -51,6 +52,7 @@ func cargar(n: int = ranura) -> bool:
 		return false
 	ranura = n
 	PlayerStats.from_dict(datos["jugador"])
+	PlayerPosition.sortear_encuentro()
 	var posicion = Vector2(float(datos.get("x", 0)), float(datos.get("y", 0)))
 	PlayerPosition.viajar(datos["mapa"], posicion, datos.get("nivel_alto", false) == true)
 	return true
@@ -61,6 +63,7 @@ func nueva(n: int):
 	PlayerStats.nueva_partida()
 	PlayerPosition.nueva_partida()
 	guardar()
+	recien_creada = true
 	PlayerPosition.volver_al_mapa()
 
 

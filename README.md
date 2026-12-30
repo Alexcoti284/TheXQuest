@@ -24,18 +24,18 @@ The X Quest nació en 2024 como proyecto en equipo del ciclo de Desarrollo de Ap
 
 ### Explora el bosque
 
-Siete mapas conectados, de la entrada del bosque al templo, con caminos a dos alturas.
+Siete mapas conectados, de la entrada del bosque al templo, con caminos a dos alturas. Mantén <kbd>Shift</kbd> para recorrerlos corriendo.
 
 Si encuentras al **pato mágico**, acércate y pulsa <kbd>E</kbd>: te cura y guarda la partida.
 
 <p align="center">
-  <img src="docs/bosque.png" width="49%" alt="El protagonista en un camino del bosque, junto a un estanque">
+  <img src="docs/bosque.png" width="49%" alt="El protagonista junto al pato mágico, en un claro del bosque">
   <img src="docs/templo.png" width="49%" alt="La entrada del templo, con dos estatuas doradas">
 </p>
 
 ### Combate por turnos
 
-Los enemigos aparecen mientras caminas. En cada turno decides tú, y luego les toca a ellos.
+Los enemigos aparecen de vez en cuando mientras exploras. En cada turno decides tú, y luego les toca a ellos.
 
 <table>
   <tr>
@@ -58,10 +58,10 @@ Los enemigos aparecen mientras caminas. En cada turno decides tú, y luego les t
     <td width="40%">
       <b>Guardián del Templo</b><br><br>
       Vida: <b>240</b><br>
-      Ataque: <b>22</b><br>
+      Ataque: <b>20</b><br>
       Se cura: <b>hasta 2 veces</b><br>
       Huir: <b>imposible</b><br>
-      Nivel recomendado: <b>4</b>
+      Nivel recomendado: <b>3</b>
     </td>
   </tr>
 </table>
@@ -89,11 +89,15 @@ Los enemigos aparecen mientras caminas. En cada turno decides tú, y luego les t
   </tr>
   <tr>
     <td align="center"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o flechas</td>
-    <td>Moverse</td>
+    <td>Moverse por los mapas y los menús</td>
+  </tr>
+  <tr>
+    <td align="center"><kbd>Shift</kbd></td>
+    <td>Correr (mantener pulsado)</td>
   </tr>
   <tr>
     <td align="center"><kbd>Espacio</kbd> o <kbd>Enter</kbd></td>
-    <td>Confirmar en menús y combate, saltar la intro</td>
+    <td>Confirmar, pasar los mensajes del combate y saltar la intro</td>
   </tr>
   <tr>
     <td align="center"><kbd>E</kbd></td>
