@@ -12,8 +12,6 @@
 &nbsp;
 <a href="https://github.com/Alexcoti284/TheXQuest/releases/latest"><img src="docs/boton-windows.png" width="300" alt="Descargar para Windows"></a>
 
-### Mantén <kbd>Shift</kbd> para correr
-
 ![Una partida: el bosque, un combate, el templo y el jefe final](docs/partida.gif)
 
 </div>
