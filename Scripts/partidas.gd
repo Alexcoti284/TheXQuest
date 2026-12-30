@@ -4,7 +4,7 @@ extends Node
 const RANURAS = 3
 
 var ranura: int = 1  # ranura con la que se está jugando
-var recien_creada: bool = false  # para enseñar la ayuda al empezar una partida nueva
+var ha_corrido: bool = false  # hasta que corra, cada mapa recuerda que existe Shift
 
 
 func _ruta(n: int) -> String:
@@ -63,7 +63,6 @@ func nueva(n: int):
 	PlayerStats.nueva_partida()
 	PlayerPosition.nueva_partida()
 	guardar()
-	recien_creada = true
 	PlayerPosition.volver_al_mapa()
 
 

@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed: float = 100
-@export var run_multiplier: float = 1.75  # Velocidad al mantener Shift
+@export var run_multiplier: float = 2.25  # Velocidad al mantener Shift
 
 @onready var animated_sprite = $AnimatedSprite2D
 
@@ -12,7 +12,10 @@ func _ready():
 
 func _physics_process(_delta):
 	var direccion = Input.get_vector("left", "right", "up", "down")
-	var ritmo = run_multiplier if Input.is_action_pressed("run") else 1.0
+	var corriendo = Input.is_action_pressed("run")
+	var ritmo = run_multiplier if corriendo else 1.0
+	if corriendo and direccion != Vector2.ZERO:
+		Partidas.ha_corrido = true
 	velocity = direccion * speed * ritmo
 	animated_sprite.speed_scale = ritmo
 	player_sprite_animation()

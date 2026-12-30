@@ -54,6 +54,7 @@
         <img src="img/portada.webp" width="937" height="527" alt="The X Quest" id="portada">
         <span class="pulsa" aria-hidden="true" data-i18n="pulsa">Haz clic para empezar</span>
       </div>
+      <p class="truco"><kbd>Shift</kbd> <span data-i18n="truco">Mantenlo pulsado para correr</span></p>
 
       <div class="lado ayuda">
         <img src="img/manto.png" width="25" height="33" alt="">
@@ -62,7 +63,7 @@
           <p id="nota-movil" data-i18n="notaMovil">Necesitas un teclado: en el móvil no hay controles táctiles.</p>
           <dl class="controles">
             <div><dt data-i18n="tMover">WASD o flechas</dt><dd data-i18n="cMover">moverse</dd></div>
-            <div><dt>Shift</dt><dd data-i18n="cCorrer">correr</dd></div>
+            <div class="destacado"><dt>Shift</dt><dd data-i18n="cCorrer">correr</dd></div>
             <div><dt data-i18n="tElegir">Enter o Espacio</dt><dd data-i18n="cElegir">elegir y avanzar</dd></div>
             <div><dt>E</dt><dd data-i18n="cPato">curarse con el pato</dd></div>
             <div><dt>Esc</dt><dd data-i18n="cPausa">pausa</dd></div>
@@ -74,7 +75,7 @@
     <section class="juego" id="juego">
       <div class="texto">
         <h2 data-i18n="juegoTitulo">Cruza el bosque y llega al templo</h2>
-        <p data-i18n="juego1">La demo tiene siete mapas conectados, con caminos a dos alturas. Mientras andas pueden aparecer enemigos, y ahí empieza un combate por turnos: atacas, usas una poción o huyes.</p>
+        <p data-i18n="juego1">La demo tiene siete mapas conectados, con caminos a dos alturas. Mantén Shift para cruzarlos corriendo. Por el camino pueden aparecer enemigos, y ahí empieza un combate por turnos: atacas, usas una poción o huyes.</p>
         <p data-i18n="juego2">Al ganar subes de nivel. Lo vas a necesitar, porque en la puerta del templo espera un guardián del que no se puede escapar. Si encuentras un pato dorado, acércate: te cura y guarda la partida.</p>
       </div>
       <video src="img/partida.mp4" poster="img/partida.webp" width="1280" height="720" controls muted loop playsinline preload="none" data-i18n-aria="videoAlt" aria-label="Vídeo de una partida: el bosque, un combate y el templo"></video>
@@ -87,7 +88,7 @@
         <ul class="fila sprites">
           <li><div class="escena bosque"><img src="img/protagonista.png" width="22" height="32" alt="" loading="lazy"></div><h4 data-i18n="p1">El protagonista</h4><p data-i18n="p1d">Heredó los poderes del Sol y de la Luna. Pelea con espada.</p></li>
           <li><div class="escena aldea"><img src="img/manto.png" width="25" height="33" alt="" loading="lazy"></div><h4>Manto</h4><p data-i18n="p2d">Era humano hasta que perdió una pelea contra una bruja. Ahora ronda por el bosque.</p></li>
-          <li><div class="escena templo"><img class="guardian" src="img/manto.png" width="25" height="33" alt="" loading="lazy"></div><h4 data-i18n="p3">Guardián del Templo</h4><p data-i18n="p3d">El jefe final. Conviene llegar al nivel 3.</p></li>
+          <li><div class="escena templo"><img class="guardian" src="img/manto.png" width="25" height="33" alt="" loading="lazy"></div><h4 data-i18n="p3">Guardián del Templo</h4><p data-i18n="p3d">El jefe final. Conviene llegar al nivel 5.</p></li>
           <li><div class="escena estanque"><img class="pato" src="img/pato.png" width="160" height="160" alt="" loading="lazy"></div><h4 data-i18n="p4">El pato mágico</h4><p data-i18n="p4d">Cura y guarda la partida. Nadie sabe por qué.</p></li>
         </ul>
       </div>

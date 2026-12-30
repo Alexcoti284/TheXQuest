@@ -5,6 +5,8 @@ extends CanvasLayer
 @onready var texto: Label = $Panel/Datos/Texto
 @onready var label_aviso: Label = $Aviso
 
+var animacion_aviso: Tween
+
 
 func _ready():
 	label_aviso.hide()
@@ -23,6 +25,8 @@ func aviso(mensaje: String, segundos: float = 1.2):
 	label_aviso.text = mensaje
 	label_aviso.modulate.a = 1.0
 	label_aviso.show()
-	var tween = create_tween()
-	tween.tween_interval(segundos)
-	tween.tween_property(label_aviso, "modulate:a", 0.0, 0.5)
+	if animacion_aviso:
+		animacion_aviso.kill()  # un aviso nuevo sustituye al anterior
+	animacion_aviso = create_tween()
+	animacion_aviso.tween_interval(segundos)
+	animacion_aviso.tween_property(label_aviso, "modulate:a", 0.0, 0.5)
