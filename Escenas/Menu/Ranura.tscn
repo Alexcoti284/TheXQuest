@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5t7tgi23sdyf"]
 
 [ext_resource type="Script" path="res://Scripts/Menu/ranura.gd" id="1_ranura"]
-[ext_resource type="FontFile" uid="uid://cd53mcxbnjuyv" path="res://Assets/Fonts/Mondial Plus W01 Demi.ttf" id="2_numero"]
+[ext_resource type="FontFile" uid="uid://bup7c1au4imfk" path="res://Assets/Fonts/MPlusRounded1c-ExtraBold.woff2" id="2_numero"]
 [ext_resource type="FontFile" uid="uid://djq2m8cmyrcay" path="res://Assets/Fonts/VPPixel-Simplified.otf" id="3_pixel"]
 [ext_resource type="Texture2D" uid="uid://cjsxgn3i3s7qf" path="res://Assets/PortraitsCharacters/McPortrait.png" id="4_retrato"]
 

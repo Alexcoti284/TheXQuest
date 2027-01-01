@@ -228,4 +228,7 @@ Guardan los datos que se comparten entre escenas:
 
 ## Créditos y aviso legal
 
-Los gráficos y vídeos proceden de ***Far East of Eden: Tengai Makyou Zero*** y pertenecen a sus respectivos propietarios. The X Quest es un proyecto educativo sin ánimo de lucro y no tiene relación con ellos.
+Los gráficos, los vídeos y las canciones «Subaru's Plea» y «Zero's Theme» proceden de ***Far East of Eden: Tengai Makyou Zero*** y pertenecen a sus respectivos propietarios. The X Quest es un proyecto educativo sin ánimo de lucro y no tiene relación con ellos.
+
+- **Música de los combates:** «8 Bit RPG Battle», de [Epic Music Journey](https://www.youtube.com/watch?v=uIfD2BKaD2k).
+- **Fuentes:** VP Pixel, de Val Kalinic (VP Type), y M PLUS Rounded 1c, con [licencia abierta](web/fuentes/M-PLUS-LICENSE.txt).
